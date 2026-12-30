@@ -83,8 +83,13 @@ export default function Root() {
   const [queryClient] = useState(() => createAgentNativeQueryClient());
   return (
     <AppToolkitProvider>
-      <AppProviders queryClient={queryClient} i18n={{ catalog: i18nCatalog }}>
-        <DbSyncSetup />
+      <AppProviders
+        queryClient={queryClient}
+        isPublicPath
+        disableWebMcp
+        automaticConsentPrompt={false}
+        i18n={{ catalog: i18nCatalog }}
+      >
         <AppLayout>
           <Outlet />
         </AppLayout>
